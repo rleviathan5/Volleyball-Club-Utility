@@ -21,10 +21,15 @@ namespace Volleyball_Utility
         {
             InitializeComponent();
             this.names = names;
+            WinAPI.SetPlaceholderText(numberOfCourtsTextBox, "Number of courts");
+            matchOrderPanel.Visible = false;
         }
 
-        private void GenerateMatchOrder()
+        private void GenerateMatchOrder(int numberOfCourts)
         {
+            int numberOfTeams = names.Count / 6;
+            
+            
 
         }
 
@@ -59,6 +64,24 @@ namespace Volleyball_Utility
                 ctrl.Font = new Font(ctrl.Font.FontFamily, originalFontSize * fontRatio, ctrl.Font.Style);
             }
             titleLabel.Left = (this.ClientSize.Width - titleLabel.Width) / 2;
+        }
+
+        private void generateMatchOrderButton_Click(object sender, EventArgs e)
+        {
+            if (int.TryParse(numberOfCourtsTextBox.Text, out int numberOfCourts))
+            {
+                matchOrderPanel.Visible = true;
+                GenerateMatchOrder(numberOfCourts);
+            }
+            else
+            {
+                MessageBox.Show("nuh uh!, please enter a valid number of courts");
+            }           
+        }
+
+        private void backButton_Click(object sender, EventArgs e)
+        {
+            matchOrderPanel.Visible = false;
         }
     }
 }
