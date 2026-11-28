@@ -32,7 +32,7 @@ namespace Volleyball_Utility
 
         private void GenerateMatchOrder()
         {
-            int numberOfTeams = Math.Min(7, (int)Math.Ceiling(names.Count / 6.0));
+            int numberOfTeams = Math.Min(7, names.Count / 6);
 
             matchSchedule.Clear();
 

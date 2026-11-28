@@ -30,7 +30,7 @@ namespace Volleyball_Utility
 
         private List<List<string>> GenerateTeams()
         {
-            int numberOfTeams = Math.Min(7, (int)Math.Ceiling(names.Count / 6.0));
+            int numberOfTeams = Math.Min(7, names.Count / 6);
             List<List<string>> teams = new List<List<string>>(); //3d arrays oh boy here we go
 
             for (int i = 0; i < numberOfTeams; i++)
