@@ -29,11 +29,15 @@
         private void InitializeComponent()
         {
             this.titleLabel = new System.Windows.Forms.Label();
-            this.generateMatchOrderButton = new System.Windows.Forms.Button();
-            this.numberOfCourtsTextBox = new System.Windows.Forms.TextBox();
-            this.matchOrderPanel = new System.Windows.Forms.Panel();
-            this.backButton = new System.Windows.Forms.Button();
-            this.matchOrderPanel.SuspendLayout();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.forwardArrowButton = new System.Windows.Forms.Button();
+            this.backArrowButton = new System.Windows.Forms.Button();
+            this.court2RightTextBox = new System.Windows.Forms.TextBox();
+            this.court2LeftTextBox = new System.Windows.Forms.TextBox();
+            this.court1RightTextBox = new System.Windows.Forms.TextBox();
+            this.court1LeftTextBox = new System.Windows.Forms.TextBox();
+            this.matchInfoLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // titleLabel
@@ -46,58 +50,111 @@
             this.titleLabel.TabIndex = 0;
             this.titleLabel.Text = "Match Order";
             // 
-            // generateMatchOrderButton
+            // label2
             // 
-            this.generateMatchOrderButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.generateMatchOrderButton.Location = new System.Drawing.Point(271, 231);
-            this.generateMatchOrderButton.Name = "generateMatchOrderButton";
-            this.generateMatchOrderButton.Size = new System.Drawing.Size(243, 46);
-            this.generateMatchOrderButton.TabIndex = 1;
-            this.generateMatchOrderButton.Text = "Generate";
-            this.generateMatchOrderButton.UseVisualStyleBackColor = true;
-            this.generateMatchOrderButton.Click += new System.EventHandler(this.generateMatchOrderButton_Click);
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(368, 243);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(72, 55);
+            this.label2.TabIndex = 19;
+            this.label2.Text = "vs";
             // 
-            // numberOfCourtsTextBox
+            // label1
             // 
-            this.numberOfCourtsTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numberOfCourtsTextBox.Location = new System.Drawing.Point(217, 169);
-            this.numberOfCourtsTextBox.Name = "numberOfCourtsTextBox";
-            this.numberOfCourtsTextBox.Size = new System.Drawing.Size(351, 47);
-            this.numberOfCourtsTextBox.TabIndex = 2;
-            this.numberOfCourtsTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(368, 133);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(72, 55);
+            this.label1.TabIndex = 18;
+            this.label1.Text = "vs";
             // 
-            // matchOrderPanel
+            // forwardArrowButton
             // 
-            this.matchOrderPanel.Controls.Add(this.backButton);
-            this.matchOrderPanel.Location = new System.Drawing.Point(12, 96);
-            this.matchOrderPanel.Name = "matchOrderPanel";
-            this.matchOrderPanel.Size = new System.Drawing.Size(776, 338);
-            this.matchOrderPanel.TabIndex = 3;
+            this.forwardArrowButton.Location = new System.Drawing.Point(404, 333);
+            this.forwardArrowButton.Name = "forwardArrowButton";
+            this.forwardArrowButton.Size = new System.Drawing.Size(59, 47);
+            this.forwardArrowButton.TabIndex = 17;
+            this.forwardArrowButton.Text = "->";
+            this.forwardArrowButton.UseVisualStyleBackColor = true;
+            this.forwardArrowButton.Click += new System.EventHandler(this.forwardArrowButton_Click);
             // 
-            // backButton
+            // backArrowButton
             // 
-            this.backButton.Location = new System.Drawing.Point(5, 293);
-            this.backButton.Name = "backButton";
-            this.backButton.Size = new System.Drawing.Size(95, 44);
-            this.backButton.TabIndex = 0;
-            this.backButton.Text = "Back";
-            this.backButton.UseVisualStyleBackColor = true;
-            this.backButton.Click += new System.EventHandler(this.backButton_Click);
+            this.backArrowButton.Location = new System.Drawing.Point(339, 333);
+            this.backArrowButton.Name = "backArrowButton";
+            this.backArrowButton.Size = new System.Drawing.Size(59, 47);
+            this.backArrowButton.TabIndex = 16;
+            this.backArrowButton.Text = "<-";
+            this.backArrowButton.UseVisualStyleBackColor = true;
+            this.backArrowButton.Click += new System.EventHandler(this.backArrowButton_Click);
+            // 
+            // court2RightTextBox
+            // 
+            this.court2RightTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.court2RightTextBox.Location = new System.Drawing.Point(486, 243);
+            this.court2RightTextBox.Name = "court2RightTextBox";
+            this.court2RightTextBox.Size = new System.Drawing.Size(251, 47);
+            this.court2RightTextBox.TabIndex = 15;
+            this.court2RightTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // court2LeftTextBox
+            // 
+            this.court2LeftTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.court2LeftTextBox.Location = new System.Drawing.Point(70, 243);
+            this.court2LeftTextBox.Name = "court2LeftTextBox";
+            this.court2LeftTextBox.Size = new System.Drawing.Size(251, 47);
+            this.court2LeftTextBox.TabIndex = 14;
+            this.court2LeftTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // court1RightTextBox
+            // 
+            this.court1RightTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.court1RightTextBox.Location = new System.Drawing.Point(486, 141);
+            this.court1RightTextBox.Name = "court1RightTextBox";
+            this.court1RightTextBox.Size = new System.Drawing.Size(251, 47);
+            this.court1RightTextBox.TabIndex = 13;
+            this.court1RightTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // court1LeftTextBox
+            // 
+            this.court1LeftTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.court1LeftTextBox.Location = new System.Drawing.Point(70, 141);
+            this.court1LeftTextBox.Name = "court1LeftTextBox";
+            this.court1LeftTextBox.Size = new System.Drawing.Size(251, 47);
+            this.court1LeftTextBox.TabIndex = 12;
+            this.court1LeftTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // matchInfoLabel
+            // 
+            this.matchInfoLabel.AutoSize = true;
+            this.matchInfoLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.matchInfoLabel.Location = new System.Drawing.Point(229, 383);
+            this.matchInfoLabel.Name = "matchInfoLabel";
+            this.matchInfoLabel.Size = new System.Drawing.Size(341, 42);
+            this.matchInfoLabel.TabIndex = 20;
+            this.matchInfoLabel.Text = "Match 1 (0 repeats)";
             // 
             // MatchOrderForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.matchOrderPanel);
-            this.Controls.Add(this.numberOfCourtsTextBox);
-            this.Controls.Add(this.generateMatchOrderButton);
+            this.Controls.Add(this.matchInfoLabel);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.forwardArrowButton);
+            this.Controls.Add(this.backArrowButton);
+            this.Controls.Add(this.court2RightTextBox);
+            this.Controls.Add(this.court2LeftTextBox);
+            this.Controls.Add(this.court1RightTextBox);
+            this.Controls.Add(this.court1LeftTextBox);
             this.Controls.Add(this.titleLabel);
             this.Name = "MatchOrderForm";
             this.Text = "MatchOrderForm";
             this.Load += new System.EventHandler(this.MatchOrderForm_Load);
             this.Resize += new System.EventHandler(this.MatchOrderForm_Resize);
-            this.matchOrderPanel.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -106,9 +163,14 @@
         #endregion
 
         private System.Windows.Forms.Label titleLabel;
-        private System.Windows.Forms.Button generateMatchOrderButton;
-        private System.Windows.Forms.TextBox numberOfCourtsTextBox;
-        private System.Windows.Forms.Panel matchOrderPanel;
-        private System.Windows.Forms.Button backButton;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button forwardArrowButton;
+        private System.Windows.Forms.Button backArrowButton;
+        private System.Windows.Forms.TextBox court2RightTextBox;
+        private System.Windows.Forms.TextBox court2LeftTextBox;
+        private System.Windows.Forms.TextBox court1RightTextBox;
+        private System.Windows.Forms.TextBox court1LeftTextBox;
+        private System.Windows.Forms.Label matchInfoLabel;
     }
 }
