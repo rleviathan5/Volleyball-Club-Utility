@@ -32,8 +32,8 @@ namespace Volleyball_Utility
 
         private void GenerateMatchOrder()
         {
-            int numberOfTeams = names.Count / 6;
-            
+            int numberOfTeams = Math.Min(7, (int)Math.Ceiling(names.Count / 6.0));
+
             matchSchedule.Clear();
 
             if (numberOfTeams < 2)
@@ -176,13 +176,13 @@ namespace Volleyball_Utility
                 }
                 
                 DisplayCurrentRound();
-
                 matchInfoLabel.Text = $"Match {currentRound + 1} ({repeatCount} {(repeatCount == 1 ? "repeat" : "repeats")})";
             }
         }
 
         private void backArrowButton_Click(object sender, EventArgs e)
         {
+            if (currentRound == 0 && repeatCount == 0) return;
             int totalPages = (int)Math.Ceiling((double)matchSchedule.Count / numberOfCourts);
             if (totalPages > 0)
             {
@@ -194,9 +194,7 @@ namespace Volleyball_Utility
                 }
                 DisplayCurrentRound();
                 matchInfoLabel.Text = $"Match {currentRound + 1} ({repeatCount} {(repeatCount == 1 ? "repeat" : "repeats")})";
-
             }
-            
         }
     }
 }
