@@ -98,6 +98,7 @@ namespace Volleyball_Utility
 
             if (result == DialogResult.OK)
             {
+                LoadLocalBackup();
                 if (SendEmail())
                 {
                     MessageBox.Show("Email successfully sent to secretary", "Success!");

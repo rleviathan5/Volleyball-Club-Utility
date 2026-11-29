@@ -22,9 +22,12 @@ namespace Volleyball_Utility
             InitializeComponent();
             this.names = names;
             DisplayTeamTextBoxes();
+            editPlayersPanel.Visible = false;
             if (names.Count >= 6)
             {
                 DisplayTeams(GenerateTeams());
+                //playersListBox.Items.Clear();
+                playersListBox.Items.AddRange(names.Keys.ToArray());
             }
         }
 
@@ -270,6 +273,43 @@ namespace Volleyball_Utility
                 ctrl.Font = new Font(ctrl.Font.FontFamily, originalFontSize * fontRatio, ctrl.Font.Style);
             }
             titleLabel.Left = (this.ClientSize.Width - titleLabel.Width) / 2;
+        }
+
+        private void backButton_Click(object sender, EventArgs e)
+        {
+            DialogResult result;
+            result = MessageBox.Show("Do you want to save this player configuration?",
+                "Warning!",
+                MessageBoxButtons.OKCancel,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.OK)
+            {
+                editPlayersPanel.Visible = false;
+                
+                List<string> selectedNames = playersListBox.SelectedItems.Cast<string>().ToList();
+                foreach (string name in selectedNames)
+                {
+                    names.Remove(name);
+                    int index = playersListBox.Items.IndexOf(name);
+
+                    if (index != -1)
+                    {
+                        playersListBox.Items[index] = $"{name} (not present)";
+                    }
+                }
+                DisplayTeamTextBoxes(); ;
+                DisplayTeams(GenerateTeams());
+            }
+            else
+            {
+                editPlayersPanel.Visible = false;
+            }
+        }
+
+        private void editPlayersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            editPlayersPanel.Visible = true;
         }
     }
 }
