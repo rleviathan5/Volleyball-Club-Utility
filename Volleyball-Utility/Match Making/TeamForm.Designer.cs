@@ -44,10 +44,10 @@
             this.Team6TextBox = new System.Windows.Forms.TextBox();
             this.Team7TextBox = new System.Windows.Forms.TextBox();
             this.editPlayersPanel = new System.Windows.Forms.Panel();
-            this.playersListBox = new System.Windows.Forms.ListBox();
             this.backButton = new System.Windows.Forms.Button();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.editPlayersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.playersCheckedListBox = new System.Windows.Forms.CheckedListBox();
             this.editPlayersPanel.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -198,22 +198,11 @@
             // editPlayersPanel
             // 
             this.editPlayersPanel.Controls.Add(this.backButton);
-            this.editPlayersPanel.Controls.Add(this.playersListBox);
+            this.editPlayersPanel.Controls.Add(this.playersCheckedListBox);
             this.editPlayersPanel.Location = new System.Drawing.Point(12, 107);
             this.editPlayersPanel.Name = "editPlayersPanel";
             this.editPlayersPanel.Size = new System.Drawing.Size(1404, 601);
             this.editPlayersPanel.TabIndex = 15;
-            // 
-            // playersListBox
-            // 
-            this.playersListBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.playersListBox.FormattingEnabled = true;
-            this.playersListBox.ItemHeight = 39;
-            this.playersListBox.Location = new System.Drawing.Point(381, 16);
-            this.playersListBox.Name = "playersListBox";
-            this.playersListBox.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
-            this.playersListBox.Size = new System.Drawing.Size(657, 550);
-            this.playersListBox.TabIndex = 0;
             // 
             // backButton
             // 
@@ -241,6 +230,16 @@
             this.editPlayersToolStripMenuItem.Size = new System.Drawing.Size(102, 20);
             this.editPlayersToolStripMenuItem.Text = "Remove Players";
             this.editPlayersToolStripMenuItem.Click += new System.EventHandler(this.editPlayersToolStripMenuItem_Click);
+            // 
+            // playersCheckedListBox
+            // 
+            this.playersCheckedListBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.playersCheckedListBox.FormattingEnabled = true;
+            this.playersCheckedListBox.Location = new System.Drawing.Point(381, 16);
+            this.playersCheckedListBox.Name = "playersCheckedListBox";
+            this.playersCheckedListBox.Size = new System.Drawing.Size(657, 559);
+            this.playersCheckedListBox.TabIndex = 2;
+            this.playersCheckedListBox.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.playersCheckedListBox_ItemCheck);
             // 
             // TeamForm
             // 
@@ -295,9 +294,9 @@
         private System.Windows.Forms.TextBox Team6TextBox;
         private System.Windows.Forms.TextBox Team7TextBox;
         private System.Windows.Forms.Panel editPlayersPanel;
-        private System.Windows.Forms.ListBox playersListBox;
         private System.Windows.Forms.Button backButton;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem editPlayersToolStripMenuItem;
+        private System.Windows.Forms.CheckedListBox playersCheckedListBox;
     }
 }

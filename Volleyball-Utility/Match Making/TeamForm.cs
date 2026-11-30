@@ -13,6 +13,7 @@ namespace Volleyball_Utility
     public partial class TeamForm : Form
     {
         private Dictionary<string, int> names;
+        private Dictionary<string, int> allPlayers;
         private Size originalFormSize;
         private Dictionary<Control, Rectangle> controlBounds = new Dictionary<Control, Rectangle>();
         private Dictionary<Control, float> originalFontSizes = new Dictionary<Control, float>();
@@ -21,13 +22,16 @@ namespace Volleyball_Utility
         {
             InitializeComponent();
             this.names = names;
+            allPlayers = new Dictionary<string, int>(names);
             DisplayTeamTextBoxes();
             editPlayersPanel.Visible = false;
+            foreach (string name in allPlayers.Keys)
+            {
+                playersCheckedListBox.Items.Add(name);
+            }
             if (names.Count >= 6)
             {
                 DisplayTeams(GenerateTeams());
-                //playersListBox.Items.Clear();
-                playersListBox.Items.AddRange(names.Keys.ToArray());
             }
         }
 
@@ -283,33 +287,34 @@ namespace Volleyball_Utility
                 MessageBoxButtons.OKCancel,
                 MessageBoxIcon.Question);
 
+            editPlayersPanel.Visible = false;
             if (result == DialogResult.OK)
             {
-                editPlayersPanel.Visible = false;
-                
-                List<string> selectedNames = playersListBox.SelectedItems.Cast<string>().ToList();
-                foreach (string name in selectedNames)
-                {
-                    names.Remove(name);
-                    int index = playersListBox.Items.IndexOf(name);
-
-                    if (index != -1)
-                    {
-                        playersListBox.Items[index] = $"{name} (not present)";
-                    }
-                }
                 DisplayTeamTextBoxes(); ;
                 DisplayTeams(GenerateTeams());
-            }
-            else
-            {
-                editPlayersPanel.Visible = false;
             }
         }
 
         private void editPlayersToolStripMenuItem_Click(object sender, EventArgs e)
         {
             editPlayersPanel.Visible = true;
+        }
+
+        private void playersCheckedListBox_ItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            string name = playersCheckedListBox.Items[e.Index].ToString();
+
+            if(e.NewValue == CheckState.Checked)
+            {
+                names.Remove(name); //exclude player from team generation if checked
+            }
+            else
+            {
+                if (allPlayers.ContainsKey(name)) //include player if unchecked
+                {
+                    names[name] = allPlayers[name];
+                }
+            }
         }
     }
 }
