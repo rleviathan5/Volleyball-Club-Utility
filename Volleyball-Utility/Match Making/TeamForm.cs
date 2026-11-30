@@ -17,6 +17,7 @@ namespace Volleyball_Utility
         private Size originalFormSize;
         private Dictionary<Control, Rectangle> controlBounds = new Dictionary<Control, Rectangle>();
         private Dictionary<Control, float> originalFontSizes = new Dictionary<Control, float>();
+        private Dictionary<Control, Size> originalContainerSizes = new Dictionary<Control, Size>();
 
         public TeamForm(Dictionary<string, int> names)
         {
@@ -248,22 +249,41 @@ namespace Volleyball_Utility
 
         private void TeamForm_Load(object sender, EventArgs e)
         {
-            originalFormSize = this.Size;
-            foreach (Control ctrl in this.Controls)
+            originalFormSize = this.ClientSize;
+            StoreControlProperties(this);
+        }
+
+        private void StoreControlProperties(Control parent)
+        {
+            originalContainerSizes[parent] = parent.ClientSize;
+
+            foreach (Control ctrl in parent.Controls)
             {
                 controlBounds[ctrl] = ctrl.Bounds;
                 originalFontSizes[ctrl] = ctrl.Font.Size;
+                StoreControlProperties(ctrl); //recursion.... *gulp*
             }
         }
 
-        private void TeamForm_Resize(object sender, EventArgs e)
+        private void ResizeControls(Control parent)
         {
-            float xRatio = (float)this.Width / originalFormSize.Width;
-            float yRatio = (float)this.Height / originalFormSize.Height;
+            if (!originalContainerSizes.ContainsKey(parent))
+                return;
+
+            Size originalParentSize = originalContainerSizes[parent];
+
+            if (originalParentSize.Width == 0 || originalParentSize.Height == 0)
+                return;
+
+            float xRatio = (float)parent.ClientSize.Width / originalParentSize.Width;
+            float yRatio = (float)parent.ClientSize.Height / originalParentSize.Height;
             float fontRatio = Math.Max(xRatio, yRatio);
 
-            foreach (Control ctrl in this.Controls)
+            foreach (Control ctrl in parent.Controls)
             {
+                if (!controlBounds.ContainsKey(ctrl))
+                    continue;
+
                 Rectangle original = controlBounds[ctrl];
                 ctrl.SetBounds(
                     (int)(original.X * xRatio),
@@ -275,7 +295,13 @@ namespace Volleyball_Utility
                 float originalFontSize = originalFontSizes[ctrl];
 
                 ctrl.Font = new Font(ctrl.Font.FontFamily, originalFontSize * fontRatio, ctrl.Font.Style);
+                ResizeControls(ctrl);
             }
+        }
+
+        private void TeamForm_Resize(object sender, EventArgs e)
+        {
+            ResizeControls(this);
             titleLabel.Left = (this.ClientSize.Width - titleLabel.Width) / 2;
         }
 
