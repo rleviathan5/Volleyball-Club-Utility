@@ -45,9 +45,11 @@
             this.Team7TextBox = new System.Windows.Forms.TextBox();
             this.editPlayersPanel = new System.Windows.Forms.Panel();
             this.backButton = new System.Windows.Forms.Button();
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
-            this.editPlayersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.playersCheckedListBox = new System.Windows.Forms.CheckedListBox();
+            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.optionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.removePlayersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.generateMatchOrderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.editPlayersPanel.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -214,32 +216,48 @@
             this.backButton.UseVisualStyleBackColor = true;
             this.backButton.Click += new System.EventHandler(this.backButton_Click);
             // 
-            // menuStrip1
-            // 
-            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.editPlayersToolStripMenuItem});
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1428, 24);
-            this.menuStrip1.TabIndex = 16;
-            this.menuStrip1.Text = "menuStrip1";
-            // 
-            // editPlayersToolStripMenuItem
-            // 
-            this.editPlayersToolStripMenuItem.Name = "editPlayersToolStripMenuItem";
-            this.editPlayersToolStripMenuItem.Size = new System.Drawing.Size(102, 20);
-            this.editPlayersToolStripMenuItem.Text = "Remove Players";
-            this.editPlayersToolStripMenuItem.Click += new System.EventHandler(this.editPlayersToolStripMenuItem_Click);
-            // 
             // playersCheckedListBox
             // 
             this.playersCheckedListBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.playersCheckedListBox.FormattingEnabled = true;
             this.playersCheckedListBox.Location = new System.Drawing.Point(381, 16);
             this.playersCheckedListBox.Name = "playersCheckedListBox";
-            this.playersCheckedListBox.Size = new System.Drawing.Size(657, 559);
+            this.playersCheckedListBox.Size = new System.Drawing.Size(657, 550);
             this.playersCheckedListBox.TabIndex = 2;
             this.playersCheckedListBox.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.playersCheckedListBox_ItemCheck);
+            // 
+            // menuStrip1
+            // 
+            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.optionsToolStripMenuItem});
+            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
+            this.menuStrip1.Name = "menuStrip1";
+            this.menuStrip1.Size = new System.Drawing.Size(1428, 24);
+            this.menuStrip1.TabIndex = 16;
+            this.menuStrip1.Text = "menuStrip1";
+            // 
+            // optionsToolStripMenuItem
+            // 
+            this.optionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.removePlayersToolStripMenuItem,
+            this.generateMatchOrderToolStripMenuItem});
+            this.optionsToolStripMenuItem.Name = "optionsToolStripMenuItem";
+            this.optionsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
+            this.optionsToolStripMenuItem.Text = "Options";
+            // 
+            // removePlayersToolStripMenuItem
+            // 
+            this.removePlayersToolStripMenuItem.Name = "removePlayersToolStripMenuItem";
+            this.removePlayersToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.removePlayersToolStripMenuItem.Text = "Remove Players";
+            this.removePlayersToolStripMenuItem.Click += new System.EventHandler(this.removePlayersToolStripMenuItem_Click);
+            // 
+            // generateMatchOrderToolStripMenuItem
+            // 
+            this.generateMatchOrderToolStripMenuItem.Name = "generateMatchOrderToolStripMenuItem";
+            this.generateMatchOrderToolStripMenuItem.Size = new System.Drawing.Size(191, 22);
+            this.generateMatchOrderToolStripMenuItem.Text = "Generate Match Order";
+            this.generateMatchOrderToolStripMenuItem.Click += new System.EventHandler(this.generateMatchOrderToolStripMenuItem_Click);
             // 
             // TeamForm
             // 
@@ -296,7 +314,9 @@
         private System.Windows.Forms.Panel editPlayersPanel;
         private System.Windows.Forms.Button backButton;
         private System.Windows.Forms.MenuStrip menuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem editPlayersToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem optionsToolStripMenuItem;
         private System.Windows.Forms.CheckedListBox playersCheckedListBox;
+        private System.Windows.Forms.ToolStripMenuItem removePlayersToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem generateMatchOrderToolStripMenuItem;
     }
 }

@@ -307,18 +307,14 @@ namespace Volleyball_Utility
 
         private void backButton_Click(object sender, EventArgs e)
         {
-            DialogResult result;
-            result = MessageBox.Show("Do you want to save this player configuration?",
-                "Warning!",
-                MessageBoxButtons.OKCancel,
-                MessageBoxIcon.Question);
+            MessageBox.Show("Saved player configuration",
+                "Success!",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
 
             editPlayersPanel.Visible = false;
-            if (result == DialogResult.OK)
-            {
-                DisplayTeamTextBoxes(); ;
-                DisplayTeams(GenerateTeams());
-            }
+            DisplayTeamTextBoxes(); ;
+            DisplayTeams(GenerateTeams());
         }
 
         private void editPlayersToolStripMenuItem_Click(object sender, EventArgs e)
@@ -340,6 +336,20 @@ namespace Volleyball_Utility
                 {
                     names[name] = allPlayers[name];
                 }
+            }
+        }
+
+        private void removePlayersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            editPlayersPanel.Visible = true;
+        }
+
+        private void generateMatchOrderToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (names.Count >= 24) //anything below 4 teams doesn't require a match order
+            {
+                var matchOrderForm = new MatchOrderForm(names);
+                matchOrderForm.Show();
             }
         }
     }
